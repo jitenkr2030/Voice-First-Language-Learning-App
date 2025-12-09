@@ -1,0 +1,109 @@
+/* Waveform Component Styles */
+
+.waveform {
+  position: relative;
+  background: white;
+  border-radius: 0.5rem;
+  overflow: hidden;
+}
+
+.waveform__canvas {
+  display: block;
+  width: 100%;
+  height: 100px;
+  cursor: pointer;
+  background: linear-gradient(to bottom, #f8fafc, #f1f5f9);
+}
+
+.waveform__canvas:hover {
+  background: linear-gradient(to bottom, #f1f5f9, #e2e8f0);
+}
+
+.waveform__time-display {
+  display: flex;
+  justify-content: space-between;
+  padding: 0.5rem 1rem;
+  background-color: #f8fafc;
+  border-top: 1px solid #e2e8f0;
+  font-size: 0.875rem;
+  color: #64748b;
+  font-family: monospace;
+}
+
+.waveform__current-time {
+  font-weight: 600;
+  color: #0f172a;
+}
+
+.waveform__duration {
+  font-weight: 500;
+}
+
+/* Recording Indicator */
+.waveform__recording-indicator {
+  position: absolute;
+  top: 0.5rem;
+  right: 0.5rem;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.25rem 0.75rem;
+  background-color: rgba(239, 68, 68, 0.1);
+  border: 1px solid rgba(239, 68, 68, 0.3);
+  border-radius: 1rem;
+  font-size: 0.75rem;
+  color: #dc2626;
+  font-weight: 600;
+  backdrop-filter: blur(4px);
+}
+
+.waveform__pulse {
+  width: 8px;
+  height: 8px;
+  background-color: #dc2626;
+  border-radius: 50%;
+  animation: pulse 1.5s ease-in-out infinite;
+}
+
+@keyframes pulse {
+  0%, 100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 0.5;
+    transform: scale(1.2);
+  }
+}
+
+/* Canvas States */
+.waveform--recording .waveform__canvas {
+  background: linear-gradient(to bottom, #fef2f2, #fee2e2);
+}
+
+.waveform--playing .waveform__canvas {
+  background: linear-gradient(to bottom, #f0fdf4, #dcfce7);
+}
+
+/* Responsive Design */
+@media (max-width: 640px) {
+  .waveform__canvas {
+    height: 80px;
+  }
+  
+  .waveform__time-display {
+    font-size: 0.75rem;
+    padding: 0.375rem 0.75rem;
+  }
+  
+  .waveform__recording-indicator {
+    font-size: 0.7rem;
+    padding: 0.2rem 0.6rem;
+  }
+}
+
+@media (max-width: 480px) {
+  .waveform__canvas {
+    height: 60px;
+  }
+}
